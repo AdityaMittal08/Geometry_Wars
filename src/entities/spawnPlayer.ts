@@ -3,6 +3,7 @@ import type { KAPLAYCtx, GameObj } from "kaplay";
 import type { ShapeType } from "../types/playerTypes"; 
 import {SHAPE_STATS } from "../types/playerTypes";
 import { playerMovement } from "../components/playerMovement";
+import { playerShoot } from "../components/playerShoot"; // NEW
 
 export function spawnPlayer(k: KAPLAYCtx, shapeType: ShapeType): GameObj {
     const stats = SHAPE_STATS[shapeType];
@@ -27,6 +28,7 @@ export function spawnPlayer(k: KAPLAYCtx, shapeType: ShapeType): GameObj {
         k.color(0, 255, 255),
         "player", 
         playerMovement(k, stats.speed), 
+        playerShoot(k, stats.fireRate),
         {
             hp: stats.hp,
             faction: shapeType
