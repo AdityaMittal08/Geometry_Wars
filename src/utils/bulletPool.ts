@@ -9,9 +9,9 @@ export function initBulletPool(k: KAPLAYCtx) {
     for (let i = 0; i < POOL_SIZE; i++) {
         const bullet = k.add([
             k.rect(4, 16),
-            k.color(255, 255, 0), // Yellow bullets
+            k.color(255, 255, 0),
             k.area(),
-            k.pos(-1000, -1000),  // Hide off-screen initially
+            k.pos(-1000, -1000),
             k.anchor("center"),
             k.rotate(0),
             "bullet",
@@ -19,20 +19,26 @@ export function initBulletPool(k: KAPLAYCtx) {
                 active: false,
                 speed: 800,
                 dir: k.vec2(0, 0),
+                damage: 20,
             }
         ]);
         
-        // Bullet movement logic
+        // FIX: Remove from physics and rendering loops immediately
+        bullet.paused = true;
+        bullet.hidden = true;
+        
         bullet.onUpdate(() => {
             if (!bullet.active) return;
             bullet.move(bullet.dir.scale(bullet.speed));
             
-            // Recycle the bullet if it flies off-screen
             if (
                 bullet.pos.x < 0 || bullet.pos.x > k.width() || 
                 bullet.pos.y < 0 || bullet.pos.y > k.height()
             ) {
+                // FIX: Pause and hide when recycling
                 bullet.active = false;
+                bullet.paused = true;
+                bullet.hidden = true;
                 bullet.pos.x = -1000;
                 bullet.pos.y = -1000;
             }
@@ -45,11 +51,15 @@ export function initBulletPool(k: KAPLAYCtx) {
 export function spawnBullet(k: KAPLAYCtx, startPos: any, direction: any, angle: number) {
     const bullet = bullets[bulletIndex];
     bullet.active = true;
+    
+    // FIX: Wake the bullet up
+    bullet.paused = false;
+    bullet.hidden = false;
+    
     bullet.pos.x = startPos.x;
     bullet.pos.y = startPos.y;
     bullet.dir = direction;
     bullet.angle = angle;
 
-    // Cycle to the next bullet in the pool
     bulletIndex = (bulletIndex + 1) % POOL_SIZE;
 }

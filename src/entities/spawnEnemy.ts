@@ -1,7 +1,9 @@
 // src/entities/spawnEnemy.ts
 import type { KAPLAYCtx, GameObj } from "kaplay";
+import { health } from "../components/health";
 
 export function spawnEnemy(k: KAPLAYCtx, player: GameObj) {
+  
     // Spawn at a random edge of the screen
     const edge = k.choose(["top", "bottom", "left", "right"]);
     let startX = 0, startY = 0;
@@ -13,14 +15,18 @@ export function spawnEnemy(k: KAPLAYCtx, player: GameObj) {
 
     const enemy = k.add([
         k.rect(24, 24),
-        k.pos(startX, startY),
+        k.pos(k.rand(0, k.width()), -30),
         k.anchor("center"),
         k.area(),
-        k.color(255, 50, 50), // Red enemies
+        k.color(255, 50, 50),
         "enemy",
+        // Attach the health component
+        health(40, () => {
+            // Optional: Add explosion effect here later
+        }),
         {
             speed: 100,
-            hp: 20
+            damage: 10,
         }
     ]);
 
