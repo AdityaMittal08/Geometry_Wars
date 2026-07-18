@@ -7,19 +7,24 @@ let bulletIndex = 0;
 export function initEnemyBulletPool(k: KAPLAYCtx) {
     for (let i = 0; i < POOL_SIZE; i++) {
         const bullet = k.add([
-            k.circle(4), // Round bullets for enemies to distinguish them
-            k.color(255, 150, 0), // Orange
-            k.area(),
+            k.sprite("enemy_bullets"),
+            k.scale(2), // Adjust this if the bullet is too big or small
+            
+            // --- CUSTOM HITBOX ---
+            // A tight 8x8 hitbox so dodging feels fair
+            k.area({ shape: new k.Rect(k.vec2(-4, -4), 8, 8) }),
+            
             k.pos(-1000, -1000),
             k.anchor("center"),
+            k.rotate(0), // Allows the bullet to spin to match its direction
             "enemy_bullet",
             {
                 active: false,
-                speed: 300,
+                speed: 400,
                 dir: k.vec2(0, 0),
-                damage: 5, // Damage per bullet
+                damage: 10,
             }
-        ]);
+        ]) as GameObj<PosComp | any>;
         
         // Start paused and hidden for performance
         bullet.paused = true;
@@ -58,4 +63,6 @@ export function spawnEnemyBullet(k: KAPLAYCtx, startPos: any, direction: any) {
     bullet.dir = direction;
 
     bulletIndex = (bulletIndex + 1) % POOL_SIZE;
+
+    bullet.angle = direction.angle() - 90;
 }

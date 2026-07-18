@@ -8,8 +8,9 @@ let bulletIndex = 0;
 export function initBulletPool(k: KAPLAYCtx) {
     for (let i = 0; i < POOL_SIZE; i++) {
         const bullet = k.add([
-            k.rect(4, 16),
-            k.color(255, 255, 0),
+            k.sprite("player_bullets"),
+            k.scale(2), // Optional: Adjust this number if your bullet pixel art is too small
+            k.rotate(90),
             k.area(),
             k.pos(-1000, -1000),
             k.anchor("center"),
@@ -59,7 +60,7 @@ export function spawnBullet(k: KAPLAYCtx, startPos: any, direction: any, angle: 
     bullet.pos.x = startPos.x;
     bullet.pos.y = startPos.y;
     bullet.dir = direction;
-    bullet.angle = angle;
+    bullet.angle = angle + 90
 
     bulletIndex = (bulletIndex + 1) % POOL_SIZE;
 }
